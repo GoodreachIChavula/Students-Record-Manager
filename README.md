@@ -25,44 +25,49 @@ The window is closed properly with a WindowAdapter, which lets the program overr
 ## Utility classes
 The java.util package gives the program several useful tools.
 Random, Date and GregorianCalendar. Random generates a unique student ID, and the program checks that the ID is not already used. Date and GregorianCalendar stamp each record with the time it was added:
-id = "S" + (1000 + random.nextInt(9000));
+'''id = "S" + (1000 + random.nextInt(9000));
 
 Date now = new Date();
 GregorianCalendar cal = new GregorianCalendar();
 cal.setTime(now);
-int year = cal.get(Calendar.YEAR);
+int year = cal.get(Calendar.YEAR);'''
+
 Vector and Enumeration. A Vector is a growable, synchronized array, so it holds the records in memory. An Enumeration steps through them one by one:
-Vector<Student> records = new Vector<>();
+'''Vector<Student> records = new Vector<>();
 Enumeration<Student> en = records.elements();
 while (en.hasMoreElements()) {
     System.out.println(en.nextElement());
-}
+}'''
+
 Stack. A Stack is last-in, first-out, which suits an Undo button. Each added record is pushed, and Undo pops the most recent one:
-undoStack.push(student);          // on Add
+'''undoStack.push(student);          // on Add
 if (!undoStack.empty()) {
     Student last = undoStack.peek(); // look at the top
     undoStack.pop();                 // remove it
     records.remove(last);
-}
+}'''
+
 StringTokenizer and Scanner. StringTokenizer splits a line of text into fields, and Scanner reads the user's typing at the console for the name search.
-I/O streams
+
+##I/O streams
 Java has two kinds of streams. Character streams (FileWriter, FileReader, BufferedWriter, BufferedReader) handle text. Byte streams (FileOutputStream, FileInputStream) handle raw bytes. The program saves records to students.txt with a character stream, one record per line with comma-separated fields, and writes a backup students.bak with a byte stream:
-try (BufferedWriter writer = new BufferedWriter(new FileWriter("students.txt"))) {
+'''try (BufferedWriter writer = new BufferedWriter(new FileWriter("students.txt"))) {
     writer.write(student.toLine());
     writer.newLine();
 }
 try (FileOutputStream out = new FileOutputStream("students.bak")) {
     out.write(allText.getBytes());
-}
+}'''
+
 Loading reads the file line by line and uses StringTokenizer to rebuild each record:
-BufferedReader reader = new BufferedReader(new FileReader("students.txt"));
+'''BufferedReader reader = new BufferedReader(new FileReader("students.txt"));
 String line;
 while ((line = reader.readLine()) != null) {
     StringTokenizer st = new StringTokenizer(line, ",");
     String id = st.nextToken();
     String name = st.nextToken();
     // course, mark, date ...
-}
+}'''
 The try-with-resources form closes each stream automatically, even when an error occurs.
 
 ## Error handling
