@@ -15,7 +15,8 @@ Swing and AWT use the delegation event model. A component such as a button is th
 }'''
 
 The window is closed properly with a WindowAdapter, which lets the program override only windowClosing() instead of all seven WindowListener methods:
-'''addWindowListener(new WindowAdapter() {
+
+'''  addWindowListener(new WindowAdapter() {
     public void windowClosing(WindowEvent e) {
         dispose();
         System.exit(0);
@@ -25,26 +26,27 @@ The window is closed properly with a WindowAdapter, which lets the program overr
 ## Utility classes
 The java.util package gives the program several useful tools.
 Random, Date and GregorianCalendar. Random generates a unique student ID, and the program checks that the ID is not already used. Date and GregorianCalendar stamp each record with the time it was added:
-'''id = "S" + (1000 + random.nextInt(9000));
-
-Date now = new Date();
-GregorianCalendar cal = new GregorianCalendar();
-cal.setTime(now);
-int year = cal.get(Calendar.YEAR);'''
+''' id = "S" + (1000 + random.nextInt(9000));
+    Date now = new Date();
+    GregorianCalendar cal = new GregorianCalendar();
+    cal.setTime(now);
+    int year = cal.get(Calendar.YEAR);'''
 
 Vector and Enumeration. A Vector is a growable, synchronized array, so it holds the records in memory. An Enumeration steps through them one by one:
-'''Vector<Student> records = new Vector<>();
-Enumeration<Student> en = records.elements();
-while (en.hasMoreElements()) {
-    System.out.println(en.nextElement());
+
+'''   Vector<Student> records = new Vector<>();
+      Enumeration<Student> en = records.elements();
+      while (en.hasMoreElements()) {
+      System.out.println(en.nextElement());
 }'''
 
 Stack. A Stack is last-in, first-out, which suits an Undo button. Each added record is pushed, and Undo pops the most recent one:
-'''undoStack.push(student);          // on Add
-if (!undoStack.empty()) {
-    Student last = undoStack.peek(); // look at the top
-    undoStack.pop();                 // remove it
-    records.remove(last);
+
+'''   undoStack.push(student);          // on Add
+      if (!undoStack.empty()) {
+      Student last = undoStack.peek(); // look at the top
+      undoStack.pop();                 // remove it
+      records.remove(last);
 }'''
 
 StringTokenizer and Scanner. StringTokenizer splits a line of text into fields, and Scanner reads the user's typing at the console for the name search.
