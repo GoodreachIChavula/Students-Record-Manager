@@ -1,3 +1,8 @@
+## Programming in Java (351 CS 2204): Assignment 1 & 2
+## Full name: Goodreach CHavula
+## Registration number: 26313351002
+## Department of Computer Science and Information Technology, DMI St. John the Baptist University, Mangochi
+
 ## Introduction
 Most applications need to take input from a user, hold data in memory, and store it in files. This essay explains how a Student Records Manager, uses event handling for the interface, utility classes for data, and I/O streams for storage.
 ## Event handling
